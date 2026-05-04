@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Matrix Adventure | Form One Math Lesson (30 min)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #101418 0%, #1a1f2c 100%);
+      font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+      color: #eef4ff;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    /* main container */
+    .lesson-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: rgba(18, 25, 45, 0.65);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(72, 187, 255, 0.2);
+    }
+
+    /* header */
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px dashed #3b82f6;
+      padding-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #a5f3ff, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      display: inline-block;
+    }
+
+    .hero .badge {
+      background: #0f212e;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+      border: 1px solid #2c5f8a;
+    }
+
+    .timer-section {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1.2rem;
+    }
+
+    .timer-card {
+      background: #0b1120cc;
+      backdrop-filter: blur(8px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 60px;
+      font-family: monospace;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border: 1px solid #3b82f6;
+      box-shadow: 0 0 8px rgba(59,130,246,0.3);
+    }
+
+    .timer-card span {
+      color: #7dd3fc;
+    }
+
+    .grid-2col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 1.8rem 0 1.2rem;
+    }
+
+    .lesson-plan {
+      flex: 2;
+      min-width: 260px;
+    }
+
+    .interactive-matrix {
+      flex: 1.5;
+      min-width: 280px;
+      background: #0f172ad9;
+      border-radius: 1.8rem;
+      padding: 1.2rem;
+      border: 1px solid #2d3a5e;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* step cards */
+    .step-card {
+      background: #0e1628b3;
+      border-radius: 1.5rem;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      border-left: 6px solid #3b82f6;
+      transition: all 0.2s ease;
+    }
+
+    .step-card.active {
+      background: #1e2a44cc;
+      border-left-color: #facc15;
+      box-shadow: 0 4px 14px rgba(250,204,21,0.2);
+    }
+
+    .step-time {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: #1e293b;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .step-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0.5rem 0 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-desc {
+      color: #cbd5e6;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* matrix interactive */
+    .matrix-panel {
+      text-align: center;
+    }
+
+    .matrix-panel h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .matrix-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: #050a15;
+      padding: 1rem;
+      border-radius: 28px;
+      margin: 0.7rem 0;
+      box-shadow: inset 0 1px 3px #00000055, 0 8px 20px #00000033;
+    }
+
+    .matrix-cell {
+      width: 65px;
+      height: 65px;
+      background: #0f172f;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+      font-family: monospace;
+      color: #bbf0ff;
+      border: 1px solid #2d4a7a;
+      transition: 0.1s linear;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .matrix-cell:hover {
+      background: #1e2e50;
+      transform: scale(0.98);
+      border-color: #60a5fa;
+    }
+
+    .matrix-label {
+      font-size: 0.8rem;
+      color: #7e8aa8;
+      margin: 5px 0;
+    }
+
+    .quiz-area {
+      margin-top: 1.4rem;
+      background: #0a0f1ccc;
+      border-radius: 1.5rem;
+      padding: 1rem;
+    }
+
+    .quiz-question {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .quiz-btn {
+      background: #1e2a44;
+      border: none;
+      color: white;
+      padding: 6px 18px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.1s;
+    }
+
+    .quiz-btn:hover {
+      background: #3b82f6;
+      transform: scale(0.97);
+    }
+
+    .feedback {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      min-height: 50px;
+      color: #cbd5f0;
+    }
+
+    button {
+      background: #2563eb;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .reset-matrix {
+      background: #334155;
+      margin-top: 12px;
+      font-size: 0.75rem;
+    }
+
+    hr {
+      border-color: #2d3a5e;
+      margin: 12px 0;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #6b7b9e;
+    }
+
+    @media (max-width: 780px) {
+      .lesson-container {
+        padding: 1rem;
+      }
+      .matrix-cell {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+      }
+      .step-title {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="lesson-container">
+  <div class="hero">
+    <h1>📐 Matrix Discovery · Form One</h1>
+    <div class="badge">🎯 30-minute active lesson | Rows, Columns & Order</div>
+  </div>
+
+  <div class="timer-section">
+    <div class="timer-card">
+      ⏱️ <span id="timerDisplay">30:00</span>
+    </div>
+  </div>
+
+  <div class="grid-2col">
+    <!-- LEFT: Lesson flow & steps -->
+    <div class="lesson-plan">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+        <h2>📖 Lesson Roadmap</h2>
+        <span style="font-size:0.75rem;">✨ click matrix cells to explore</span>
+      </div>
+      <div id="stepsContainer">
+        <!-- steps injected via js but static fallback -->
+      </div>
+      <div style="margin-top: 1rem; background: #00000033; border-radius: 1rem; padding: 0.6rem; text-align: center; font-size: 0.8rem;">
+        💡 <strong>Teacher tip:</strong> Guide students to identify rows (horizontal) & columns (vertical). Matrix order = rows × columns.
+      </div>
+    </div>
+
+    <!-- RIGHT: interactive matrix & quick quiz -->
+    <div class="interactive-matrix">
+      <div class="matrix-panel">
+        <h3>🧩 3×3 Practice Matrix</h3>
+        <div class="matrix-label">⬅️ click any element — identify its position</div>
+        <div id="matrixGrid" class="matrix-grid">
+          <!-- dynamic matrix 3x3 -->
+        </div>
+        <div id="positionInfo" style="font-size:0.85rem; background:#0a0f1f; border-radius: 2rem; padding: 6px 12px; margin-top: 8px;">
+          🔍 Click a cell → shows (row, column)
+        </div>
+        <button id="resetMatrixBtn" class="reset-matrix">⟳ Reset Matrix Values</button>
+      </div>
+
+      <div class="quiz-area">
+        <div class="quiz-question">❓ Quick Check: What is the <strong>order</strong> of this matrix?</div>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-order="2x3">2 × 3</button>
+          <button class="quiz-btn" data-order="3x2">3 × 2</button>
+          <button class="quiz-btn" data-order="3x3">3 × 3</button>
+          <button class="quiz-btn" data-order="1x9">1 × 9</button>
+        </div>
+        <div id="quizFeedback" class="feedback"></div>
+      </div>
+      <div class="quiz-area" style="margin-top: 6px;">
+        <div class="quiz-question">📌 Which element is at <strong>row 2, column 3</strong> (a₂₃)?</div>
+        <div class="quiz-options">
+          <button id="q2Option1" data-val="7">Value 7</button>
+          <button id="q2Option2" data-val="4">Value 4</button>
+          <button id="q2Option3" data-val="9">Value 9</button>
+          <button id="q2Option4" data-val="5">Value 5</button>
+        </div>
+        <div id="quizFeedback2" class="feedback"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    🧠 Form One Mathematics — Intro to Matrices: order, elements, real-life data tables (30min active learning)
+  </div>
+</div>
+
+<script>
+  // ---------- 30 MINUTE TIMER ----------
+  let totalSeconds = 30 * 60; // 30 minutes
+  const timerElement = document.getElementById('timerDisplay');
+  let timerInterval = null;
+
+  function formatTime(secs) {
+    const mins = Math.floor(secs / 60);
+    const remainSecs = secs % 60;
+    return `${mins.toString().padStart(2, '0')}:${remainSecs.toString().padStart(2, '0')}`;
+  }
+
+  function updateTimerDisplay() {
+    timerElement.innerText = formatTime(totalSeconds);
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerElement.innerText = "00:00";
+      // optional alert but not intrusive
+    }
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+        // if reaches 0 we also update steps highlight but optional
+        if (totalSeconds === 0) {
+          clearInterval(timerInterval);
+        }
+      } else {
+        clearInterval(timerInterval);
+      }
+    }, 1000);
+  }
+
+  // ---------- LESSON STEPS (30 min structured) ----------
+  // each step has duration in minutes, title, description, and auto-highlight based on timer
+  const steps = [
+    { minutes: 0, duration: 5, title: "🌟 Introduction – What is a Matrix?", desc: "A matrix is a rectangular arrangement of numbers in rows and columns. Examples: scores, seating plans, or pixel grids. (5 min)" },
+    { minutes: 5, duration: 6, title: "🧩 Rows & Columns – The Vocabulary", desc: "Rows run horizontally, columns vertically. Order = number of rows × number of columns. For a 3×3 matrix → 3 rows, 3 columns." },
+    { minutes: 11, duration: 7, title: "✍️ Identifying Elements", desc: "Each element has a position aᵢⱼ (i=row, j=col). Click the matrix cells to practice! (Interactive segment)" },
+    { minutes: 18, duration: 5, title: "📝 Guided Practice – Find the Order", desc: "Students determine order of given matrices. Our side matrix is 3×3. Solve quick quiz together!" },
+    { minutes: 23, duration: 4, title: "🎯 Real-life Matrix Uses", desc: "Spreadsheets, game boards, weather data. A matrix organizes information neatly." },
+    { minutes: 27, duration: 3, title: "📌 Wrap-up & Exit Ticket", desc: "Recap: order, rows/columns, element notation. Challenge: create your own 2×3 matrix of favourite numbers!" }
+  ];
+
+  const stepsContainer = document.getElementById('stepsContainer');
+
+  function renderSteps() {
+    stepsContainer.innerHTML = '';
+    steps.forEach((step, idx) => {
+      const stepDiv = document.createElement('div');
+      stepDiv.className = 'step-card';
+      stepDiv.setAttribute('data-step-index', idx);
+      const startMin = step.minutes;
+      const endMin = step.minutes + step.duration;
+      stepDiv.innerHTML = `
+        <div class="step-time">⏰ ${startMin}–${endMin} min</div>
+        <div class="step-title">📌 ${step.title}</div>
+        <div class="step-desc">${step.desc}</div>
+      `;
+      stepsContainer.appendChild(stepDiv);
+    });
+  }
+
+  // highlight step based on current elapsed time (minutes passed)
+  function highlightCurrentStep() {
+    const elapsedMinutes = (30 * 60 - totalSeconds) / 60;
+    let activeIndex = -1;
+    for (let i = 0; i < steps.length; i++) {
+      const start = steps[i].minutes;
+      const end = steps[i].minutes + steps[i].duration;
+      if (elapsedMinutes >= start && elapsedMinutes < end) {
+        activeIndex = i;
+        break;
+      }
+    }
+    // edge: if elapsedMinutes beyond last step, keep last active
+    if (activeIndex === -1 && elapsedMinutes >= steps[steps.length-1].minutes + steps[steps.length-1].duration) {
+      activeIndex = steps.length-1;
+    }
+    const cards = document.querySelectorAll('.step-card');
+    cards.forEach((card, idx) => {
+      if (idx === activeIndex) {
+        card.classList.add('active');
+      } else {
+        card.classList.remove('active');
+      }
+    });
+  }
+
+  // update step highlight every second based on timer
+  setInterval(() => {
+    highlightCurrentStep();
+  }, 500);
+
+  // ---------- INTERACTIVE MATRIX 3x3 ----------
+  let matrixData = [
+    [8, 3, 5],
+    [7, 2, 9],
+    [4, 6, 1]
+  ];
+
+  const matrixGridContainer = document.getElementById('matrixGrid');
+  const positionInfoSpan = document.getElementById('positionInfo');
+
+  function renderMatrix() {
+    matrixGridContainer.innerHTML = '';
+    for (let i = 0; i < 3; i++) {
+      for (let j = 0; j < 3; j++) {
+        const cell = document.createElement('div');
+        cell.className = 'matrix-cell';
+        cell.textContent = matrixData[i][j];
+        cell.setAttribute('data-row', i);
+        cell.setAttribute('data-col', j);
+        cell.addEventListener('click', (function(row, col) {
+          return function() {
+            const value = matrixData[row][col];
+            positionInfoSpan.innerHTML = `🔍 You clicked element at <strong>row ${row+1}, column ${col+1}</strong> (a<sub>${row+1}${col+1}</sub>) = ${value}. Great!`;
+            // extra: animate
+          };
+        })(i, j));
+        matrixGridContainer.appendChild(cell);
+      }
+    }
+  }
+
+  function resetMatrixValues() {
+    matrixData = [
+      [8, 3, 5],
+      [7, 2, 9],
+      [4, 6, 1]
+    ];
+    renderMatrix();
+    positionInfoSpan.innerHTML = `🔄 Matrix reset! Click any cell to see its position.`;
+    // also reset any feedback about element position quiz if needed
+    document.getElementById('quizFeedback2').innerHTML = '';
+  }
+
+  document.getElementById('resetMatrixBtn').addEventListener('click', resetMatrixValues);
+
+  // ---------- QUIZ 1: ORDER OF MATRIX ----------
+  const quizBtns = document.querySelectorAll('.quiz-btn[data-order]');
+  const quizFeedback = document.getElementById('quizFeedback');
+
+  quizBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const selectedOrder = btn.getAttribute('data-order');
+      if (selectedOrder === '3x3') {
+        quizFeedback.innerHTML = '✅ Perfect! This matrix has 3 rows and 3 columns → order 3×3. Well done! 🎉';
+        quizFeedback.style.color = '#bbf7d0';
+      } else {
+        quizFeedback.innerHTML = '❌ Not quite. Count the rows (3) and columns (3). Correct answer is 3×3. Try again!';
+        quizFeedback.style.color = '#fecaca';
+      }
+      // auto clear after 4 secs but keep
+      setTimeout(() => {
+        if(quizFeedback.innerHTML.includes('Perfect') || quizFeedback.innerHTML.includes('Not quite')) {
+          // but only removing extra helper? Leave as is but safer not to erase instantly
+        }
+      }, 3000);
+    });
+  });
+
+  // ---------- QUIZ 2: identify element at row2 col3 (index 1,2) value = 9 (since matrix[1][2] = 9)
+  // options: 7,4,9,5 -> correct = 9
+  const q2Options = document.querySelectorAll('#q2Option1, #q2Option2, #q2Option3, #q2Option4');
+  const feedback2 = document.getElementById('quizFeedback2');
+  function checkElementQuiz(selectedValue) {
+    const correctValue = matrixData[1][2]; // row index 1, col index 2 => 9
+    if (selectedValue == correctValue) {
+      feedback2.innerHTML = '⭐ Correct! a₂₃ (row2,column3) = ' + correctValue + '. You mastered matrix positions!';
+      feedback2.style.color = '#bef264';
+    } else {
+      feedback2.innerHTML = `🔁 Oops! The element at row2, column3 is ${correctValue}. Check the matrix again. Click reset & practice!`;
+      feedback2.style.color = '#fda4af';
+    }
+  }
+
+  q2Options.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const val = parseInt(btn.getAttribute('data-val'));
+      if (!isNaN(val)) {
+        checkElementQuiz(val);
+      } else {
+        // fallback if any change
+        const correctVal = matrixData[1][2];
+        feedback2.innerHTML = `Current matrix shows a₂₃ = ${correctVal}. Try the correct number.`;
+      }
+    });
+  });
+
+  // Bonus: update element quiz feedback if matrix resets but also correct answers need dynamic reference
+  // dynamic matrix updates: we must also rewire any current check? not needed because checkElementQuiz reads matrixData fresh
+  // But if student clicks element after reset, the quiz works with fresh matrix.
+  // For improved experience, we can also after reset update the hint text optional.
+  const origReset = resetMatrixValues;
+  window.resetMatrixValues = resetMatrixValues;
+  resetMatrixValues = function() {
+    origReset();
+    feedback2.innerHTML = '';
+    quizFeedback.innerHTML = '';
+    positionInfoSpan.innerHTML = '🔄 Matrix reset! Click any cell to see its position.';
+  };
+  document.getElementById('resetMatrixBtn').onclick = () => {
+    resetMatrixValues();
+  };
+
+  // initialize matrix and steps
+  renderSteps();
+  renderMatrix();
+  startTimer();
+  highlightCurrentStep();
+
+  // Additional learning: manually sync dynamic matrix value in second quiz if they changed colors? none needed
+  // Also disable timer step if page idle — but it's fine for 30min class
+  // Add a little helper to auto-adjust when timer shows 0 
+  // also animate timer warning near end
+  function checkTimerAlmostEnd() {
+    if (totalSeconds <= 60 && totalSeconds > 0) {
+      timerElement.style.color = '#f97316';
+      timerElement.style.textShadow = '0 0 3px red';
+    } else if (totalSeconds <= 0) {
+      timerElement.style.color = '#ef4444';
+    } else {
+      timerElement.style.color = '#7dd3fc';
+    }
+  }
+  setInterval(() => {
+    checkTimerAlmostEnd();
+    highlightCurrentStep();
+  }, 1000);
+
+  // extra: Create an initial position info: example to click
+  positionInfoSpan.innerHTML = '✨ Tap any number → see row & column!';
+
+  // little fun: teacher can demonstrate order verbally
+  console.log("Matrix lesson ready for Form One | 30-min active class");
+</script>
+</body>
+</html>
